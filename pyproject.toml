@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patterned-edges-nonlocal-viscosity"
+version = "0.1.0"
+description = "Reproduce the data and figures for Patterned edges and the nonlocal viscosity of electron fluids"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "holograpy==0.1.0",
+    "matplotlib==3.11.2",
+    "numba==0.68.1",
+    "numpy==2.3.5",
+    "scipy==1.18.1",
+    "seaborn==0.13.2",
+]
+
+[project.scripts]
+patterned-edges = "patterned_edges.cli:main"
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2612.02626"
+
+[tool.uv.sources]
+holograpy = { git = "https://github.com/jackhfarrell/holograpy.git", tag = "v0.1.0" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/patterned_edges"]
